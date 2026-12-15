@@ -19,7 +19,10 @@ module Decidim
       end
 
       initializer "decidim_apiauth.configure" do |app|
-        app.initializers.find { |a| a.name == "devise-jwt-middleware" }.context_class.instance.initializers.reject! { |a| a.name == "devise-jwt-middleware" }
+        initializer = app.initializers.find { |a| a.name == "devise-jwt-middleware" }
+        next unless initializer
+      
+        initializer.context_class.instance.initializers.reject! { |a| a.name == "devise-jwt-middleware" }
       end
 
       initializer "decidim_apiauth.customizations", after: "decidim.action_controller" do
